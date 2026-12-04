@@ -14,8 +14,8 @@
 - **Mette in ordine la libreria da solo.** Scegli la cartella delle basi e TD Stonati legge anche le sottocartelle, dividendo i brani per artista e album.
 - **Mostra il testo a tempo.** La riga in corso si colora sillaba per sillaba e sotto compare quella successiva, così chi canta non si perde.
 - **Porta il testo sulla TV.** Una finestra apposta, che sposti sul secondo schermo e metti a tutto schermo con un tasto. La libreria resta sul computer.
-- **Colora i duetti.** Prima voce, seconda voce e parti insieme, ognuna con il suo colore.
-- **Si adatta ai tuoi gusti.** Colori, carattere, dimensione e ombra del testo si cambiano al volo.
+- **Colora i duetti.** Cantante 1, Cantante 2 e parti insieme, ognuna con il suo colore e il suo nome sopra la riga.
+- **Si adatta ai tuoi gusti.** Tema chiaro o scuro, colore del programma, colori, carattere, dimensione e ombra del testo si cambiano al volo.
 
 ## Come si collega
 
@@ -31,17 +31,19 @@ Premi **Apri la finestra del testo**, poi **Sposta su un altro schermo** finché
 
 ## I duetti
 
-| Prima voce | Seconda voce |
+| Cantante 1 | Cantante 2 |
 | --- | --- |
-| ![La prima voce](screenshots/duetto-lui.png) | ![La seconda voce](screenshots/duetto-lei.png) |
+| ![Tocca al cantante 1](screenshots/duetto-lui.png) | ![Tocca al cantante 2](screenshots/duetto-lei.png) |
 
-TD Stonati riconosce i duetti dalle indicazioni a inizio riga nel testo, come `[Lui]`, `[Lei]`, `[Insieme]`, `U:`, `D:`, e dai file che hanno il testo diviso su due tracce. Chi deve entrare vede il suo colore già nella riga successiva.
+Sopra ogni riga compare chi la canta, «Cantante 1», «Cantante 2» o «Insieme», nel colore della sua voce: chi deve entrare lo vede già dalla riga successiva. TD Stonati riconosce i duetti dalle indicazioni a inizio riga nel testo, come `[Lui]`, `[Lei]`, `[Insieme]`, `U:`, `D:`, e dai file che hanno il testo diviso su due tracce.
 
-## Aspetto del testo
+## Aspetto
 
-![Aspetto del testo](screenshots/impostazioni.png)
+![Aspetto](screenshots/impostazioni.png)
 
-Colori del cantato, del testo da cantare, della riga successiva e dello sfondo, colori delle due voci dei duetti, carattere, dimensione e ombra intorno alle lettere. Ogni modifica si vede subito, anche sulla TV, e resta salvata.
+Da **Aspetto** scegli il tema, scuro, chiaro o come il sistema, e il colore del programma. Per il testo: colori del cantato, del testo da cantare, della riga successiva e dello sfondo, colori dei due cantanti dei duetti, carattere, dimensione e ombra intorno alle lettere. Ogni modifica si vede subito, anche sulla TV, e resta salvata.
+
+![Il tema chiaro con un altro colore](screenshots/tema-chiaro.png)
 
 ## Installazione su Windows
 
