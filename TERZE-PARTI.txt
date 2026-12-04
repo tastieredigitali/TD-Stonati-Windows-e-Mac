@@ -1,0 +1,15 @@
+TD Stonati — componenti di terze parti
+
+.NET — Microsoft — licenza MIT — https://github.com/dotnet/runtime
+Avalonia (interfaccia) — AvaloniaUI OÜ — licenza MIT — https://github.com/AvaloniaUI/Avalonia
+SkiaSharp — Microsoft — licenza MIT; Skia — Google — licenza BSD a 3 clausole — https://github.com/mono/SkiaSharp
+HarfBuzzSharp — Microsoft — licenza MIT; HarfBuzz — licenza MIT («Old MIT») — https://github.com/harfbuzz/harfbuzz
+MeltySynth (sintetizzatore MIDI con SoundFont) — Nobuaki Tanaka — licenza MIT — https://github.com/sinshu/meltysynth
+Silk.NET (collegamento a OpenAL) — .NET Foundation e collaboratori — licenza MIT — https://github.com/dotnet/Silk.NET
+OpenAL Soft (uscita audio) — Chris Robinson e collaboratori — licenza LGPL 2.0 o successiva — https://github.com/kcat/openal-soft
+  Distribuita come libreria separata (soft_oal.dll su Windows, libopenal.dylib sul Mac), non modificata: si può
+  sostituire con un'altra versione compatibile. Il sorgente è disponibile all'indirizzo qui sopra.
+BouncyCastle (verifica delle licenze) — Legion of the Bouncy Castle — licenza MIT — https://www.bouncycastle.org/csharp/
+GeneralUser GS (SoundFont, i suoni degli strumenti) — S. Christian Collins — licenza libera dell'autore, uso e
+  ridistribuzione consentiti — https://schristiancollins.com/generaluser.php — testo in GeneralUser-GS-LICENSE.txt
+Figtree (carattere del manuale PDF) — The Figtree Project Authors — SIL Open Font License 1.1 — https://github.com/erikdkennedy/figtree

@@ -1,0 +1,220 @@
+# Sta nella repo pubblica TD-Stonati-Windows-e-Mac (la vetrina): compila il sorgente della repo privata TD-Stonati e pubblica
+# qui l'MSI per Windows, i DMG per Mac (Apple e Intel) e il manuale, come TD Velo, TD Vexa e TD Booking Suite. Così la build
+# gira sui minuti gratuiti di una repo pubblica anche se il sorgente è privato. Il sorgente non passa mai di qui.
+# Secret: SORGENTE_TOKEN (token con Contents in sola lettura su TD-Stonati); facoltativi quelli della firma
+# (WINDOWS_CERT_*, AZURE_*, ARTIFACT_SIGNING_*, anche dell'organizzazione): senza, l'MSI esce uguale ma non firmato.
+# Per il Mac, facoltativi APPLE_CERT_P12, APPLE_CERT_PASSWORD, APPLE_SIGN_ID, APPLE_ID, APPLE_TEAM_ID, APPLE_APP_PASSWORD:
+# senza, i DMG escono con la firma locale e al primo avvio macOS chiede di aprirli da Privacy e sicurezza.
+# Questo file si tiene in vetrina/.github/workflows/build.yml del sorgente e si copia qui, stessa cartella.
+name: Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      rilascio:
+        description: "Pubblica il rilascio con MSI, DMG e manuale"
+        type: boolean
+        default: false
+      mac:
+        description: "Compila anche le versioni per Mac"
+        type: boolean
+        default: true
+      ramo:
+        description: "Ramo o tag del sorgente"
+        default: main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build
+  cancel-in-progress: true
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Sorgente
+        uses: actions/checkout@v6
+        with:
+          repository: tastieredigitali/TD-Stonati
+          token: ${{ secrets.SORGENTE_TOKEN }}
+          ref: ${{ inputs.ramo || 'main' }}
+
+      # una versione pubblicata resta quel file e non si ricostruisce: per pubblicare di nuovo si alza la versione
+      - name: Il rilascio non deve esistere già
+        if: inputs.rilascio
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' src/TDStonati/TDStonati.csproj | head -1)
+          [ -n "$V" ] || { echo "::error::Versione non trovata nel progetto"; exit 1; }
+          if [ "$(gh release view "v$V" --repo "$GITHUB_REPOSITORY" --json isDraft -q .isDraft 2>/dev/null)" = "false" ]; then
+            echo "::error::Il rilascio v$V esiste già e non si ricostruisce: alza la versione nel sorgente"; exit 1
+          fi
+
+      - name: La chiave delle licenze deve esserci
+        if: inputs.rilascio
+        run: |
+          grep -q 'ChiavePubblica = "[A-Za-z0-9_-]\{43\}"' src/TDStonati/Licenza.cs || { echo "::error::Manca la chiave pubblica di TD Stonati in src/TDStonati/Licenza.cs (si crea in TD Licenze)"; exit 1; }
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "8.0.x"
+      # verifica completa su Linux, con l'uscita audio che scrive su file (OpenAL Soft, backend «wave»)
+      - name: Verifica e anteprime
+        run: |
+          dotnet build src/TDStonati -c Release
+          mkdir -p build
+          printf '[general]\ndrivers=wave\n[wave]\nfile=%s/build/audio.wav\n' "$PWD" > build/alsoft.conf
+          ALSOFT_CONF="$PWD/build/alsoft.conf" src/TDStonati/bin/Release/net8.0/TDStonati --selftest build/verifica tools/vettori-licenza.json
+          src/TDStonati/bin/Release/net8.0/TDStonati --anteprime build/anteprime
+      - uses: actions/upload-artifact@v6
+        if: always()
+        continue-on-error: true
+        with:
+          name: anteprime-linux
+          path: |
+            build/anteprime/*.png
+            build/anteprime/*.txt
+            build/verifica/*.txt
+          retention-days: 1
+
+  mac:
+    needs: test
+    if: inputs.mac
+    runs-on: macos-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write  # la bozza del rilascio con i DMG
+    steps:
+      - name: Sorgente
+        uses: actions/checkout@v6
+        with:
+          repository: tastieredigitali/TD-Stonati
+          token: ${{ secrets.SORGENTE_TOKEN }}
+          ref: ${{ inputs.ramo || 'main' }}
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "8.0.x"
+
+      # solo con i secret di Apple: il certificato va in un portachiavi temporaneo di questa build
+      - name: Certificato Apple
+        env:
+          APPLE_CERT_P12: ${{ secrets.APPLE_CERT_P12 }}
+          APPLE_CERT_PASSWORD: ${{ secrets.APPLE_CERT_PASSWORD }}
+        if: env.APPLE_CERT_P12 != ''
+        run: |
+          echo "$APPLE_CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p build "$RUNNER_TEMP/build.keychain"
+          security set-keychain-settings -lut 3600 "$RUNNER_TEMP/build.keychain"
+          security unlock-keychain -p build "$RUNNER_TEMP/build.keychain"
+          security import "$RUNNER_TEMP/cert.p12" -k "$RUNNER_TEMP/build.keychain" -P "$APPLE_CERT_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k build "$RUNNER_TEMP/build.keychain" >/dev/null
+          security list-keychains -d user -s "$RUNNER_TEMP/build.keychain"
+          rm "$RUNNER_TEMP/cert.p12"
+
+      - name: Programmi, verifica, anteprime, DMG
+        id: build
+        env:
+          APPLE_SIGN_ID: ${{ secrets.APPLE_SIGN_ID }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: bash installer/mac/build.sh
+
+      - uses: actions/upload-artifact@v6
+        if: always()
+        continue-on-error: true
+        with:
+          name: anteprime-mac
+          path: |
+            build/mac/anteprime-*/*.png
+            build/mac/verifica-*/*.txt
+            build/mac/avvio-vero.png
+            build/mac/avvio.log
+            build/mac/finestre.txt
+          retention-days: 1
+
+      # i DMG aspettano in una bozza del rilascio: la pubblica il job di Windows, dopo la sua prova d'installazione
+      - name: Bozza del rilascio con i DMG
+        if: inputs.rilascio
+        env:
+          TAG: v${{ steps.build.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft -q .isDraft 2>/dev/null)" = "true" ]; then
+            gh release delete "$TAG" --repo "$GITHUB_REPOSITORY" --yes   # bozza rimasta da una build fallita
+          fi
+          gh release create "$TAG" dist/*.dmg dist/*.dmg.sha256 --repo "$GITHUB_REPOSITORY" --target main --draft \
+            --title "TD Stonati $TAG" --notes "In preparazione."
+
+  msi:
+    needs: [test, mac]
+    # parte anche se il Mac è stato escluso; se il Mac è fallito si ferma, così non esce un rilascio a metà
+    if: always() && needs.test.result == 'success' && (needs.mac.result == 'success' || needs.mac.result == 'skipped')
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write  # il rilascio e la pagina si pubblicano da questo job
+    steps:
+      - name: Sorgente
+        uses: actions/checkout@v6
+        with:
+          repository: tastieredigitali/TD-Stonati
+          token: ${{ secrets.SORGENTE_TOKEN }}
+          ref: ${{ inputs.ramo || 'main' }}
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Programma, verifica, anteprime, MSI
+        id: build
+        env:
+          # firma del codice solo con questi secret (installer/firma.ps1); senza, l'MSI esce non firmato
+          WINDOWS_CERT_PFX: ${{ secrets.WINDOWS_CERT_PFX }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+          ARTIFACT_SIGNING_ENDPOINT: ${{ secrets.ARTIFACT_SIGNING_ENDPOINT }}
+          ARTIFACT_SIGNING_ACCOUNT: ${{ secrets.ARTIFACT_SIGNING_ACCOUNT }}
+          ARTIFACT_SIGNING_PROFILE: ${{ secrets.ARTIFACT_SIGNING_PROFILE }}
+        run: pwsh installer/build.ps1
+
+      - name: Prova d'installazione
+        timeout-minutes: 25
+        run: pwsh installer/smoke-test.ps1
+
+      # solo le immagini delle finestre (pochi MB, un giorno): l'MSI non passa dallo spazio di Actions, va nel rilascio
+      - uses: actions/upload-artifact@v6
+        if: always()
+        continue-on-error: true
+        with:
+          name: anteprime-windows
+          path: |
+            build/anteprime/*.png
+            build/anteprime/*.txt
+            build/verifica/*.txt
+            build/verifica-installato/*.txt
+          retention-days: 1
+
+      - name: SHA-256 dell'MSI
+        if: inputs.rilascio
+        shell: bash
+        run: cd dist && for f in *.msi; do sha256sum "$f" > "$f.sha256"; done && cat *.sha256
+
+      - name: Rilascio, manuale e pagina
+        if: inputs.rilascio
+        shell: bash
+        env:
+          TAG: v${{ steps.build.outputs.version }}
+          GH_TOKEN: ${{ github.token }}
+          VETRINA: ${{ github.repository }}
+        run: bash tools/vetrina.sh "$TAG" dist
