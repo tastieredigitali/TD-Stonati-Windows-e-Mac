@@ -58,10 +58,9 @@ jobs:
             echo "::error::Il rilascio v$V esiste già e non si ricostruisce: alza la versione nel sorgente"; exit 1
           fi
 
-      - name: La chiave delle licenze deve esserci
-        if: inputs.rilascio
-        run: |
-          grep -q 'ChiavePubblica = "[A-Za-z0-9_-]\{43\}"' src/TDStonati/Licenza.cs || { echo "::error::Manca la chiave pubblica di TD Stonati in src/TDStonati/Licenza.cs (si crea in TD Licenze)"; exit 1; }
+      # la chiave pubblica delle licenze la pubblica TD Licenze in TD-Licenze-Stato; per un rilascio deve esserci
+      - name: Chiave delle licenze
+        run: bash tools/chiave-licenze.sh ${{ inputs.rilascio && 'obbligatoria' || '' }}
 
       - uses: actions/setup-dotnet@v5
         with:
@@ -99,6 +98,9 @@ jobs:
           repository: tastieredigitali/TD-Stonati
           token: ${{ secrets.SORGENTE_TOKEN }}
           ref: ${{ inputs.ramo || 'main' }}
+      - name: Chiave delle licenze
+        shell: bash
+        run: bash tools/chiave-licenze.sh ${{ inputs.rilascio && 'obbligatoria' || '' }}
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: "8.0.x"
@@ -170,6 +172,9 @@ jobs:
           token: ${{ secrets.SORGENTE_TOKEN }}
           ref: ${{ inputs.ramo || 'main' }}
 
+      - name: Chiave delle licenze
+        shell: bash
+        run: bash tools/chiave-licenze.sh ${{ inputs.rilascio && 'obbligatoria' || '' }}
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: "8.0.x"
