@@ -11,10 +11,11 @@
 ## Cosa fa
 
 - **Suona le tue basi.** File `.mid`, `.midi` e `.kar` con un banco di suoni completo già incluso: pianoforte, batteria, archi, fiati, tutti gli strumenti General MIDI.
-- **Mette in ordine la libreria da solo.** Scegli la cartella delle basi e TD Stonati legge anche le sottocartelle, dividendo i brani per artista e album. Le scansioni dopo la prima rileggono solo i file nuovi, e i brani che non vuoi li togli uno per uno o svuoti tutto.
-- **Mostra il testo a tempo.** La riga in corso si colora sillaba per sillaba e sotto compare quella successiva, così chi canta non si perde.
+- **Mette in ordine la libreria da solo.** Scegli la cartella delle basi e TD Stonati legge anche le sottocartelle, dividendo i brani per artista e album. Le scansioni dopo la prima rileggono solo i file nuovi, i nomi scritti male vengono ripuliti e lo stesso artista scritto in modi diversi finisce sotto un nome solo. I brani che non vuoi li togli uno per uno o svuoti tutto.
+- **Trova subito il brano.** Suggerimenti mentre scrivi, ultimi cantati a portata di mano, ricerca per titolo, artista o album che ignora accenti e apostrofi, elenco per artisti o di tutti i brani dalla A alla Z, lettere a lato per saltare, righe a strisce per leggere bene anche con migliaia di basi.
+- **Mostra il testo a tempo.** Le righe scorrono morbide in colonna: quella in corso si colora sillaba per sillaba al centro, le prossime si vedono già sotto, così chi canta non si perde.
 - **Porta il testo sulla TV.** Una finestra apposta, che sposti sul secondo schermo e metti a tutto schermo con un tasto. La libreria resta sul computer.
-- **Colora i duetti.** Cantante 1, Cantante 2 e parti insieme, ognuna con il suo colore e il suo nome sopra la riga.
+- **Colora i duetti.** Uomo, Donna e parti insieme (o Cantante 1 e 2), ognuna con il suo colore e il suo nome sopra la riga.
 - **Si adatta ai tuoi gusti.** Tema chiaro o scuro, colore del programma, colori, carattere, dimensione e ombra del testo si cambiano al volo.
 
 ## Come si collega
@@ -31,11 +32,11 @@ Premi **Apri la finestra del testo**, poi **Sposta su un altro schermo** finché
 
 ## I duetti
 
-| Cantante 1 | Cantante 2 |
+| Uomo | Donna |
 | --- | --- |
 | ![Tocca al cantante 1](screenshots/duetto-lui.png) | ![Tocca al cantante 2](screenshots/duetto-lei.png) |
 
-Sopra ogni riga compare chi la canta, «Cantante 1», «Cantante 2» o «Insieme», nel colore della sua voce: chi deve entrare lo vede già dalla riga successiva. TD Stonati riconosce i duetti dalle indicazioni a inizio riga nel testo, come `[Lui]`, `[Lei]`, `[Insieme]`, `U:`, `D:`, e dai file che hanno il testo diviso su due tracce.
+Sopra ogni riga compare chi la canta, «Uomo», «Donna» o «Insieme» (oppure «Cantante 1» e «Cantante 2» quando il testo non dice il sesso), nel colore della sua voce: chi deve entrare lo vede già dalla riga successiva. TD Stonati riconosce i duetti dalle indicazioni a inizio riga nel testo, come `[Lui]`, `[Lei]`, `[Insieme]`, `U:`, `D:`, `M:`, `F:`, `Maschio:`, `Femmina:`, e dai file che hanno il testo diviso su due tracce.
 
 ## Aspetto
 
@@ -51,7 +52,7 @@ Da **Aspetto** scegli il tema, scuro, chiaro o come il sistema, e il colore del 
 2. Aprilo e segui l'installazione: trovi TD Stonati nel menu Start e sul desktop.
 3. Se Windows mostra l'avviso di SmartScreen: **Ulteriori informazioni**, poi **Esegui comunque**.
 
-Gli aggiornamenti si installano sopra la versione precedente; libreria e impostazioni restano in `%LOCALAPPDATA%\TD Stonati`.
+Quando esce una versione nuova TD Stonati lo dice da solo all'apertura: premi **Aggiorna** e si aggiorna e si riapre, su Windows e su Mac. Libreria, impostazioni e licenza restano (su Windows in `%LOCALAPPDATA%\TD Stonati`).
 
 ## Installazione su Mac
 
