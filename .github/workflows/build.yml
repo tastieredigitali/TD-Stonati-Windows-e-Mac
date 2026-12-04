@@ -68,6 +68,8 @@ jobs:
       # verifica completa su Linux, con l'uscita audio che scrive su file (OpenAL Soft, backend «wave»)
       - name: Verifica e anteprime
         run: |
+          # su Linux l'uscita audio la dà la OpenAL di sistema (il programma si vende per Windows e Mac, qui si prova soltanto)
+          sudo apt-get install -y -qq libopenal1 >/dev/null
           dotnet build src/TDStonati -c Release
           mkdir -p build
           printf '[general]\ndrivers=wave\n[wave]\nfile=%s/build/audio.wav\n' "$PWD" > build/alsoft.conf
