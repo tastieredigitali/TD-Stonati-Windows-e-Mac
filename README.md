@@ -11,7 +11,7 @@
 ## Cosa fa
 
 - **Suona le tue basi.** File `.mid`, `.midi` e `.kar` con un banco di suoni completo già incluso: pianoforte, batteria, archi, fiati, tutti gli strumenti General MIDI.
-- **Mette in ordine la libreria da solo.** Scegli la cartella delle basi e TD Stonati legge anche le sottocartelle, dividendo i brani per artista e album.
+- **Mette in ordine la libreria da solo.** Scegli la cartella delle basi e TD Stonati legge anche le sottocartelle, dividendo i brani per artista e album. Le scansioni dopo la prima rileggono solo i file nuovi, e i brani che non vuoi li togli uno per uno o svuoti tutto.
 - **Mostra il testo a tempo.** La riga in corso si colora sillaba per sillaba e sotto compare quella successiva, così chi canta non si perde.
 - **Porta il testo sulla TV.** Una finestra apposta, che sposti sul secondo schermo e metti a tutto schermo con un tasto. La libreria resta sul computer.
 - **Colora i duetti.** Cantante 1, Cantante 2 e parti insieme, ognuna con il suo colore e il suo nome sopra la riga.
@@ -62,11 +62,11 @@ Gli aggiornamenti si installano sopra la versione precedente; libreria e imposta
 Per controllare che i file siano quelli pubblicati, confronta la loro impronta con i file `.sha256` allegati al rilascio:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 .\TD-Stonati-1.2.0.msi
+Get-FileHash -Algorithm SHA256 .\TD-Stonati-<versione>.msi
 ```
 
 ```bash
-shasum -a 256 TD-Stonati-1.2.0-mac-AppleSilicon.dmg
+shasum -a 256 TD-Stonati-<versione>-mac-AppleSilicon.dmg
 ```
 
 Nel rilascio c'è anche il **manuale** in PDF: collegamento, libreria, testo sulla TV, duetti, aspetto, licenza e domande frequenti.
