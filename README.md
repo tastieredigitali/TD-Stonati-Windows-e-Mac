@@ -12,7 +12,7 @@
 
 - **Suona le tue basi.** File `.mid`, `.midi` e `.kar` con un banco di suoni completo già incluso: pianoforte, batteria, archi, fiati, tutti gli strumenti General MIDI.
 - **Mette in ordine la libreria da solo.** Scegli la cartella delle basi e TD Stonati legge anche le sottocartelle, dividendo i brani per artista e album. Le scansioni dopo la prima rileggono solo i file nuovi, i nomi scritti male vengono ripuliti e lo stesso artista scritto in modi diversi finisce sotto un nome solo. I brani che non vuoi li togli uno per uno o svuoti tutto.
-- **Trova subito il brano.** Suggerimenti mentre scrivi, ultimi cantati a portata di mano, ricerca per titolo, artista o album che ignora accenti e apostrofi, elenco per artisti o di tutti i brani dalla A alla Z, lettere a lato per saltare, righe a strisce per leggere bene anche con migliaia di basi.
+- **Trova subito il brano.** Suggerimenti mentre scrivi, ultimi cantati a portata di mano, ricerca per titolo, artista o album che ignora accenti e apostrofi, elenco per artisti o di tutti i brani dalla A alla Z, lettere a lato per saltare, un pulsante per vedere solo le basi con il testo, righe a strisce per leggere bene anche con migliaia di basi.
 - **Mostra il testo a tempo.** Le righe scorrono morbide in colonna: quella in corso si colora sillaba per sillaba al centro, le prossime si vedono già sotto, così chi canta non si perde.
 - **Porta il testo sulla TV.** Una finestra apposta, che sposti sul secondo schermo e metti a tutto schermo con un tasto. La libreria resta sul computer.
 - **Colora i duetti.** Uomo, Donna e parti insieme (o Cantante 1 e 2), ognuna con il suo colore e il suo nome sopra la riga.
